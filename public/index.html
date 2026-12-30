@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Btrvn Hub</title>
+<meta name="description" content="Tất cả trang web Bùi Trân đã làm, ở cùng một chỗ.">
+<meta property="og:title" content="Btrvn Hub">
+<meta property="og:description" content="Tất cả trang web Bùi Trân đã làm, ở cùng một chỗ.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Fraunces:opsz,wght@9..144,350&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="sig" href="https://btrvn.vercel.app" aria-label="Portfolio của Bùi Trân"></a>
+    <a href="https://github.com/btrvn">GitHub</a>
+  </header>
+  <div class="intro">
+    <h1>Tất cả trang web của Trân</h1>
+    <p id="count" role="status"></p>
+  </div>
+  <label class="find" hidden>
+    <span class="sr">Tìm trang</span>
+    <input id="find" type="search" placeholder="Tìm trang" autocomplete="off">
+  </label>
+  <ul id="list"></ul>
+  <p id="note" hidden></p>
+  <noscript>Hub cần JavaScript để hiện danh sách. Xem các dự án tại <a href="https://github.com/btrvn">github.com/btrvn</a>.</noscript>
+</main>
+<aside id="stage" aria-hidden="true"></aside>
+</body>
+</html>

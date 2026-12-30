@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark light;
+  --bg: #090d0c; --ink: #e6efeb; --dim: #92a19b; --line: rgba(214, 240, 230, .14); --accent: #12a872;
+  --tint: #14352a;
+  --serif: "Fraunces", Georgia, serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --pad: clamp(20px, 3.2vw, 52px);
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #eef1ec; --ink: #0e1714; --dim: #4d5a55; --line: rgba(14, 30, 24, .16); --accent: #045a3a; }
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font: 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+
+main { padding: max(20px, env(safe-area-inset-top)) var(--pad) 40px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+header a:last-child { padding: 10px 0; color: var(--dim); transition: color .2s; }
+header a:last-child:hover { color: var(--ink); }
+.sig { width: 101px; height: 44px; background: currentColor; mask: url(/signature.svg) left / contain no-repeat; }
+.intro { margin: clamp(28px, 5vh, 56px) 0 clamp(16px, 3vh, 32px); }
+h1 { margin: 0; font: 500 clamp(20px, 1.7vw, 24px)/1.3 "Be Vietnam Pro", system-ui, sans-serif; text-wrap: balance; }
+.intro p { margin: 4px 0 0; color: var(--dim); }
+.find input { width: 100%; min-height: 46px; margin-bottom: 16px; padding: 0 16px; border: 1px solid var(--line); border-radius: 23px; background: none; color: inherit; font: inherit; }
+#note { color: var(--dim); }
+
+ul { list-style: none; margin: 0; padding: 0; }
+.name { font: 350 clamp(34px, 4.1vw, 64px)/1.12 var(--serif); letter-spacing: -.015em; }
+.year { color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* Khung ảnh: dùng chung cho thẻ và sân khấu */
+.shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: rgba(0, 0, 0, .3); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 30px 60px -20px rgba(0, 0, 0, .6); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.shot.blank { display: grid; place-items: center; padding: 6%; text-align: center; color: #fff; }
+.shot.blank::after { content: attr(data-name); font: 350 clamp(36px, 6vw, 88px)/1.1 var(--serif); overflow-wrap: anywhere; }
+
+/* Thẻ: điện thoại, máy tính bảng, màn hình cảm ứng */
+#stage { display: none; }
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 40px 24px; }
+.site { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; }
+.card { grid-column: 1 / -1; margin-bottom: 14px; padding: 9% 9% 0; border-radius: 16px; background: var(--card, var(--tint)); overflow: hidden; }
+.card .shot { border-radius: 8px 8px 0 0; }
+.desc { grid-column: 1 / -1; margin: 4px 0 0; color: var(--dim); }
+
+/* Sân khấu: màn hình rộng, có chuột */
+@media (min-width: 960px) and (hover: hover) {
+  body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  main { display: flex; flex-direction: column; min-height: 100dvh; padding-block: 28px; }
+  ul { display: block; margin-block: auto; border-bottom: 1px solid var(--line); }
+  .card, .desc { display: none; }
+  .site { align-items: center; padding: clamp(7px, 1.15vh, 14px) 0; border-top: 1px solid var(--line); }
+  .site:focus-visible { outline-offset: -2px; }
+  .name, .year { transition: opacity .3s, transform .45s var(--ease), color .3s; }
+  #list li:not(.on) .name { opacity: .5; }
+  #list li.on .name { transform: translateX(14px); }
+  #list li.on .year { color: var(--ink); }
+
+  #stage { position: sticky; top: 0; height: 100dvh; display: grid; background: var(--tint); color: #fff; overflow: hidden; transition: background-color .7s var(--ease); }
+  .view { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(20px, 3.6vh, 40px); padding: var(--pad); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  .view.on { opacity: 1; visibility: visible; }
+  .view .shot { width: min(100%, calc((100dvh - 250px) * 1.6)); margin-inline: auto; transform: translateY(36px) scale(.97); transition: transform .7s var(--ease); }
+  .view.on .shot { transform: none; }
+  .info { display: flex; align-items: center; justify-content: space-between; gap: 32px; width: min(100%, calc((100dvh - 250px) * 1.6)); margin-inline: auto; }
+  .info p { margin: 0; max-width: 52ch; font-size: 17px; text-wrap: pretty; }
+  .info span { display: block; margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .72); }
+  .open { flex: none; padding: 12px 24px; border-radius: 24px; background: #fff; color: #0e1714; font-weight: 500; transition: transform .3s var(--ease); }
+  .open:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

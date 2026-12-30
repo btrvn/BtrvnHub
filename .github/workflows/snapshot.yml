@@ -1,0 +1,44 @@
+# Chụp màn hình trang mới và lưu bản dự phòng. Danh sách trên hub cập nhật qua /api/sites, không phải chờ workflow này.
+name: Snapshot
+
+on:
+  schedule:
+    - cron: "17 * * * *" # mỗi giờ: chỉ trang chưa có ảnh
+    - cron: "41 20 * * 0" # mỗi tuần: chụp lại tất cả
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Chụp lại tất cả
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/snapshot.js ${{ (inputs.all || github.event.schedule == '41 20 * * 0') && '--all' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit nếu có thay đổi
+        run: |
+          git add public/sites.json public/shots
+          git diff --staged --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update site snapshots"
+          git pull --rebase origin main
+          git push

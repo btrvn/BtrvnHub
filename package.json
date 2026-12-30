@@ -1,0 +1,12 @@
+{
+  "name": "btrvn-hub",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "snapshot": "node scripts/snapshot.js",
+    "test": "node --test"
+  },
+  "devDependencies": { "playwright-core": "1.66.1" }
+}

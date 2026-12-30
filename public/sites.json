@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Zok",
+    "name": "Zok",
+    "description": "Chấm công theo giờ cho nhiều công việc",
+    "url": "https://btrvn-zok.vercel.app/",
+    "source": "https://github.com/btrvn/Zok",
+    "language": "TypeScript",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "VUT",
+    "name": "VÚT",
+    "description": "Tra cứu chuyến bay trong ngày hôm nay: giờ bay, cổng, trạng thái, băng chuyền hành lý và thời tiết hai đầu hành trình.",
+    "url": "https://btrvn-vut.vercel.app/",
+    "source": "https://github.com/btrvn/VUT",
+    "language": "TypeScript",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "VET",
+    "name": "Vệt",
+    "description": "Biến một hành trình thành video lộ trình động trên bản đồ, xuất ngay trong trình duyệt.",
+    "url": "https://btrvn-vet.vercel.app/",
+    "source": "https://github.com/btrvn/VET",
+    "language": "TypeScript",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "btrvn",
+    "name": "Bùi Trân",
+    "description": "Portfolio của Bùi Ngọc Bảo Trân: chuyên môn lập trình web, dự án và album ảnh.",
+    "url": "https://btrvn.vercel.app/",
+    "source": "https://github.com/btrvn/btrvn",
+    "language": "JavaScript",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "Margelle",
+    "name": "Margelle",
+    "description": "Nơi lưu giữ những trích dẫn từ sách bạn đọc.",
+    "url": "https://btrvn-margelle.vercel.app/",
+    "source": "https://github.com/btrvn/Margelle",
+    "language": "TypeScript",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "MergeVN",
+    "name": "MergeVN",
+    "description": "Tra cứu địa chỉ hành chính mới sau sáp nhập 07/2025: chọn tỉnh, huyện, xã cũ để xem xã và tỉnh mới tương ứng.",
+    "url": "https://btrvn-mergevn.vercel.app/",
+    "source": "https://github.com/btrvn/MergeVN",
+    "language": "Vue",
+    "year": 2026,
+    "ok": true
+  },
+  {
+    "id": "TextGen",
+    "name": "TextGen",
+    "description": "Công cụ nhỏ giúp ghi nhớ bảng chữ cái: nhập từ hoặc tải file lên rồi luyện từng chữ.",
+    "url": "https://btrvn.github.io/TextGen/",
+    "source": "https://github.com/btrvn/TextGen",
+    "language": "CSS",
+    "year": 2025,
+    "ok": true
+  }
+]
